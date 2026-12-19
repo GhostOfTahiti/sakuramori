@@ -2,23 +2,27 @@
 
 Walk the lantern market, catch the express to Aoi Bay, and come back for fireworks over the harbor.
 
-**[Play in your browser](https://g10tech.me/)** · [Download for offline play](https://github.com/GhostOfTahiti/sakuramori/archive/refs/heads/main.zip) · [Controls](#controls)
-
-![Aoi Bay at sunset: a red lattice tower rises between high-rises and the railway, with Mount Fuji beyond the bay.](gallery/aoi-bay.jpg)
-
-## Festival night at the harbor
+**[Play now on g10tech.me](https://g10tech.me/)**
 
 ![Fireworks burst beside a lit pagoda above the docks. A square-sailed boat sits on the water below the moon.](gallery/tide-harbor.jpg)
 
-## From the rooftops to the street
+## Sakuramori city center
 
-![Cherry trees and pagoda roofs fill the city at dusk; the river, red bridges and Ferris wheel meet in the foreground.](gallery/sakuramori-at-dusk.jpg)
+| Morning · 08:10 | Night · 22:00 |
+| :---: | :---: |
+| <img src="gallery/sakuramori-center-morning.jpg" width="440" alt="Cherry blossoms and pagodas above the streets of Sakuramori in morning light, seen from above the docks."> | <img src="gallery/sakuramori-center-night.jpg" width="440" alt="The same city view at night, with warmly lit pagodas and street lanterns."> |
 
-![A street-level view between glowing red and blue market stalls, with shoppers heading toward a lantern-hung gate.](gallery/lantern-market.jpg)
+## Tide Harbor
 
-## Play offline
+| Morning · 08:10 | Night · 22:00 |
+| :---: | :---: |
+| <img src="gallery/tide-harbor-morning.jpg" width="440" alt="Square-sailed boats moored in Tide Harbor, with Mount Fuji above the rooftops."> | <img src="gallery/tide-harbor-night.jpg" width="440" alt="The same boats and docks at night, with lantern reflections on the blue water."> |
 
-[Download the game](https://github.com/GhostOfTahiti/sakuramori/archive/refs/heads/main.zip), unzip the folder, and open `index.html` in a browser with WebGL 2 and graphics acceleration enabled. Everything the game needs is inside that file.
+## Aoi Bay tower
+
+| Morning · 08:10 | Night · 22:00 |
+| :---: | :---: |
+| <img src="gallery/aoi-bay-tower-morning.jpg" width="440" alt="A red lattice tower above the Aoi Bay skyline and railway, with Mount Fuji behind it."> | <img src="gallery/aoi-bay-tower-night.jpg" width="440" alt="The same Aoi Bay skyline at night, with the tower and surrounding buildings lit up."> |
 
 ## Controls
 
@@ -35,5 +39,9 @@ Choose **Enter world** to start walking. The mouse starts in **UI** mode, so you
 | **H** | Hide or show the interface |
 
 In **Free look**, move the mouse to turn. In **Drag**, hold the left mouse button to turn and release it to stop.
+
+## Download for offline play
+
+[Download the ZIP](https://github.com/GhostOfTahiti/sakuramori/archive/refs/heads/main.zip), unzip it, and open `index.html` in a browser with WebGL 2 and graphics acceleration enabled. No connection is needed after downloading.
 
 [Credits and third-party licenses](THIRD_PARTY_NOTICES.md)
