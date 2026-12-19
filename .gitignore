@@ -1,0 +1,29 @@
+# Private project materials
+/Asset Library/
+/docs/WORLD-HANDOFF.md
+/goal.md
+
+# Local source references and work notes are not part of the release.
+/Extras/
+/Rex Design/
+/Prompt.md
+/transcript.md
+/pagoda_garden.html
+/Hanami City.html
+/Sakuramori.html
+.DS_Store
+/node_modules/
+/qa-output/
+
+# Local credentials, logs and generated caches must not enter history.
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.log
+.cache/
+__pycache__/
