@@ -1,12 +1,26 @@
 # Sakuramori
 
-![Cherry trees and lantern-lit houses below Mount Fuji at sunset](sakuramori.jpg)
+Walk the lantern market, catch the express to Aoi Bay, and come back for fireworks over the harbor.
 
-Walk through the market at dusk, ride the express to Aoi Bay, or follow a fox through the bamboo grove. Open the world map to plan a route, then watch the seasons change from the same spot.
+**[Play in your browser](https://g10tech.me/)** · [Download for offline play](https://github.com/GhostOfTahiti/sakuramori/archive/refs/heads/main.zip) · [Controls](#controls)
+
+![Aoi Bay at sunset: a red lattice tower rises between high-rises and the railway, with Mount Fuji beyond the bay.](gallery/aoi-bay.jpg)
+
+## Festival night at the harbor
+
+![Fireworks burst beside a lit pagoda above the docks. A square-sailed boat sits on the water below the moon.](gallery/tide-harbor.jpg)
+
+## From the rooftops to the street
+
+![Cherry trees and pagoda roofs fill the city at dusk; the river, red bridges and Ferris wheel meet in the foreground.](gallery/sakuramori-at-dusk.jpg)
+
+![A street-level view between glowing red and blue market stalls, with shoppers heading toward a lantern-hung gate.](gallery/lantern-market.jpg)
 
 ## Play offline
 
 [Download the game](https://github.com/GhostOfTahiti/sakuramori/archive/refs/heads/main.zip), unzip the folder, and open `index.html` in a browser with WebGL 2 and graphics acceleration enabled. Everything the game needs is inside that file.
+
+## Controls
 
 Choose **Enter world** to start walking. The mouse starts in **UI** mode, so you can use the menus without turning the camera.
 
