@@ -2,7 +2,7 @@
 
 Walk the lantern market, catch the express to Aoi Bay, and come back for fireworks over the harbor.
 
-**[Play now on g10tech.me](https://g10tech.me/)**
+**[Play now on sakuramori.inakhiya.com](https://sakuramori.inakhiya.com/)**
 
 ![Fireworks burst beside a lit pagoda above the docks. A square-sailed boat sits on the water below the moon.](gallery/tide-harbor.jpg)
 
