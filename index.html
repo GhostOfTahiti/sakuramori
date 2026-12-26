@@ -7349,7 +7349,8 @@ function setupSouthBeacon(){
     rgba.set([1,1,1,(1-t)*(1-t)],i*4);
   }
   g.setAttribute('color',new THREE.BufferAttribute(rgba,4));
-  const mat=new THREE.MeshBasicMaterial({color:0xffd68b,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+  const mat=southLight?.material??new THREE.MeshBasicMaterial({color:0xffd68b,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+  mat.opacity=1; // The old world geometry is disposed separately; keep its dedicated beacon material.
   southLight=new THREE.Mesh(g,mat);southLight.name='Light Isle · sweeping lens';southLight.position.set(75,47.6,226);world.add(southLight);
 }
 function tickSouthBeacon(dt){
