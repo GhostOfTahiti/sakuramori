@@ -3200,7 +3200,7 @@ function preservedDistrict(x,z,r=0){
     (x>=333-r&&x<=449+r&&z>=-38-r&&z<=46+r);
 }
 function enrichWards(seed){
-  const {abs,min,max,floor,round,sin,cos,ceil}=Math,roll=mulberry32(seed^0x71de52);
+  const {abs,max,floor,round,sin,cos,ceil}=Math,roll=mulberry32(seed^0x71de52);
   const index=(x,z)=>(z+600)*1024+x+174;
   const surface=new Int16Array(1024*1024).fill(-32),occupied=new Uint8Array(1024*1024);
   wardRelief.fill(0);
@@ -3354,7 +3354,7 @@ const archipelago=[
 function buildIslands(seed){
   const r=mulberry32(seed^0x481bd523),{round,abs,min,max,sin,cos,hypot}=Math;
   const oak=0x854531,ink=0x263147,beam=0x572f27,red=0xc1372c,cream=0xffe5b5,cedar=0x1e5944;
-  for(const [n,[name,X,Z,rx,rz]] of archipelago.entries()){
+  for(const [n,[,X,Z,rx,rz]] of archipelago.entries()){
     const tile=[0x175552,0x823331,0x304669,0xebf8ff,0x243c63,0x564539,0x277177][n];
     const put=(x,y,z,c)=>set(X+x,y,Z+z,c,0);
     const block=(x,y,z,w,h,d,c)=>thin.push({x:X+x,y,z:Z+z,sx:w,sy:h,sz:d,c});
@@ -4281,20 +4281,19 @@ function buildKiriOnsen(seed){
     basalt=[0x58545b,0x62636c,0x79757a,0x47545b], schist=[0x676568,0x8a837d,0x61666d,0x56616b,0x737a76],
     moss=[0x7d9855,0x628249,0x58684a,0x3b6948], fir=[0x296351,0x2d6550,0x37816c,0x39735c,0x2e594e],
     pink=[0xffc1d0,0xf593ac,0xffdae0,0xf9abbd],persimmon=[0xf47d3b,0xf55943,0xd94435,0xff9f38],
-    teal=0x22505a,bronze=0x3c655d,wood=0x693721,dark=0x382425,ink=0x252738,white=0xffeccb,
-    red=0xba2c27,amber=0xffbe56,gold=0xefac36,silk=0xf5c691;
+    bronze=0x3c655d,wood=0x693721,dark=0x382425,white=0xffeccb,
+    red=0xba2c27,gold=0xefac36;
   const wall=(x,y,u,c,j=.04)=>set(x,y,-u,c,j),leaf=(x,y,u,c)=>x>=-52&&x<=65&&u>=53&&u<=125&&!(x>=35&&x<=53&&u<=115)&&setE(x,y,-u,c,.055),
     lit=(x,y,u,c)=>glow(x,y,-u,c,.018), waterAt=(x,y,u,c)=>water(x,y,-u,c),
     tiny=(x,y,u,sx,sy,sz,c,ry=0)=>thin.push({x,y,z:-u,sx,sy,sz,c,ry});
   const X0=-52,X1=65,U0=53,U1=125, STR=U1-U0+1,ix=(x,u)=>(x-X0)*STR+u-U0;
   const Ht=new Int16Array((X1-X0+1)*STR); Ht.fill(-99);
   const surface=(x,u)=>x<X0||x>X1||u<U0||u>U1?-99:Ht[ix(x,u)];
-  const edge=(x,u)=>x>=X0&&x<=X1&&u>=53&&u<=125&&surface(x,u)!==-99;
   const summit=(x,u,a,b,w,d,h)=>h*ease(1-Math.hypot((x-a)/w,(u-b)/d));
   const rail=(u)=>8+Math.floor(26*sat((u-65)/36));
   const channel=(u)=>u<59?Math.max(0,4-Math.floor((59-u)*.85)):u<=101?4:Math.round(4+3*ease((u-101)/5));
   const innBase=u=>u<=72?7:u<=90?8:9;
-  const riverX=-8, bath=(x,u)=>Math.min(Math.hypot((x+40)/5.45,(u-73)/5),Math.hypot((x-23)/6,(u-73)/5));
+  const bath=(x,u)=>Math.min(Math.hypot((x+40)/5.45,(u-73)/5),Math.hypot((x-23)/6,(u-73)/5));
   // Three cliff spurs and a saddle break up the skyline. The rail grade is exact.
   for(let x=X0;x<=X1;x++)for(let u=U0;u<=U1;u++){
     if(u>116+7*ease(1-abs(x+14)/29)+4*ease(1-abs(x-25)/17)+2*fbm(x*.29,4))continue;
@@ -4397,13 +4396,13 @@ function buildKiriOnsen(seed){
   // Riverside ryokan: deep verandas, differently shuttered bays, azuki timber,
   // cross-lattice shoji, scooped hip roofs and a lookout above the old inn.
   function inn(x,u,dir,w,d,levels,style){
-    const b=innBase(u), west=dir===1, roof=style===1?[0x315b63,0x3f7572,0x274750]:
+    const b=innBase(u), roof=style===1?[0x315b63,0x3f7572,0x274750]:
       style===3?[0x425274,0x4b6280,0x293951]:[0x45434e,0x544c54,0x292d37],
       plaster=[0xf1dcc2,0xffefce,0xe4b177,0xe8d1b9,0xf9dfb6,0xe5b891][style],
       dye=[0x0a6065,0xb42531,0x90523b,0x2e6080,0x932f3c,0xd38a2e][style],
       timber=style===1||style===4?0x653020:style===3?0x493138:0x74412d,
       at=(i,y,j,c)=>wall(x-dir*i,y,u+j,c), detail=(v,y,t,D,H,L,c)=>tiny(x+dir*v,y,u+t,D,H,L,c),
-      height=6*levels, base=b+.5;
+      height=6*levels;
     for(let i=0;i<=d;i++)for(let j=-w;j<=w;j++){
       const g=surface(x-dir*i,u+j);
       for(let y=Math.max(4,g);y<=b;y++)at(i,y,j,one(schist));
@@ -4578,7 +4577,7 @@ function buildKiriOnsen(seed){
     let g=surface(x,u);if(g<5)continue;
     gas(x,g,u);
     if(u<97){
-      const g2=surface(x,u+1), len=u===59?1:u===69||u===87?4:2;
+      const len=u===59?1:u===69||u===87?4:2;
       if(u!==59)for(let i=1;i<=len;i++){
         const h=surface(x,u+i);
         tiny(x,h+1.2,u+i,.19,.21,1.02,0x62544b);
@@ -4741,8 +4740,8 @@ function buildKiriOnsen(seed){
    Co-ordinates refer to the top surface of the platform, not its voxel centre. */
 const KiriTransit = (()=>{
   const ink=0x1e2838,white=0xffefcc,copper=0xba5a32,red=0xbb332b,verm=0xdc432c,
-    cedar=0x763d2c,wood=0xa76635,steel=0x415566,tile=0x234d59,sea=0x298d94,cream=0xf5dcac,
-    gold=0xf6c049,amber=0xffad44,felt=0x364156,leaf=0x72a351,glass=0x74b8c3;
+    cedar=0x763d2c,wood=0xa76635,steel=0x415566,tile=0x234d59,cream=0xf5dcac,
+    gold=0xf6c049,amber=0xffad44,leaf=0x72a351,glass=0x74b8c3;
   const signs=[-1,1],lanes=[40.8,47.2],ends=[-60,-108],deck=[10.5,36.5],grip=6.15;
   const spans=[[0,10.56],[17,26.5],[38,39.4],[48,36.56]];
   const floor=z=>8+Math.floor(26*Math.max(0,Math.min(1,(-z-65)/36)));
@@ -4752,9 +4751,6 @@ const KiriTransit = (()=>{
   }
   // Thin static pieces share the garden's original instanced detail geometry.
   function trim(x,y,z,sx,sy,sz,c,ry=0){thin.push({x,y,z,sx,sy,sz,c,ry});}
-  function ray(x1,y,z1,x2,z2,width,height,c){
-    trim((x1+x2)/2,y,(z1+z2)/2,width,height,Math.hypot(x2-x1,z2-z1),c,Math.atan2(x2-x1,z2-z1));
-  }
   function pillar(x,z,y0,y1,c){for(let y=y0;y<=y1;y++)set(x,y,z,c,.04);}
   function clerk(x,y,z,coat,ang,height=1,hat=false){
     const figureStart=thin.length;
@@ -5039,7 +5035,7 @@ const KiriTransit = (()=>{
   const paneMat=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,opacity:.17,roughness:.16,side:THREE.DoubleSide});
   function populate(){
     rigs=[];traffic=[];ropeCars=[];sheaves=[];rigFixed=[];
-    const shades=[[],[],[]],gear=0,lit=1,pane=2;
+    const shades=[[],[],[]],lit=1,pane=2;
     function rig(x=0,y=0,z=0,a=0){
       const q={x,y,z,a,bits:[]};rigs.push(q);return q;
     }
@@ -5089,7 +5085,7 @@ const KiriTransit = (()=>{
       }
     }
     for(let i=0;i<2;i++){
-      const cabin=rig(lanes[i]),side=i?1:-1,color=i?0x00928c:0xe64625;
+      const cabin=rig(lanes[i]),color=i?0x00928c:0xe64625;
       ropeCars.push(cabin);
       trackable(cabin,'cabin','Kiri ropeway',2.15,4.6,4.45,5.2,16,5);
       const p=(...args)=>add(cabin,...args);
@@ -5241,9 +5237,6 @@ function kiriRidePose(positionVec3,targetVec3){return KiriTransit.ride(positionV
 // The skyline is procedural; its 1-D displacement and grain are built once.
 let kiriAtmos=null,kiriShowFestival=true;
 function setKiriFestival(on){kiriShowFestival=!!on;}
-function setKiriPeak(azimuth,altitude){
-  if(kiriAtmos)kiriAtmos.peak.value.set(azimuth,altitude);
-}
 function setupKiriSky(){
   const rng=mulberry32(0xb62e11a4),TAU=Math.PI*2;
   const cache=new Uint8Array(2048*4);
@@ -5635,8 +5628,8 @@ function buildNorth(seed){
   const a=Math.abs,min=Math.min,max=Math.max,clamp=(x,b,c)=>max(b,min(c,x)),P=Math.PI;
   const turfs=[0x538049,0x477653,0x77a259,0x9baa55],grey=[0x656779,0x7b7484,0x706d72,0x838797],
   jade=[0x26604f,0x225748,0x2d7451,0x48855b],pinks=[0xffaac5,0xffb5c6,0xf695b2,0xffcfda],
-  cream=0xffedbd,wood=0x6a3521,umber=0x40252a,ink=0x232938,bronze=0x2e5551,green=0x1b6458,
-  red=0xd13c25, orange=0xff772d,gold=0xf3a92a,leaf=0xf8ce53,tile=0x265d5c,blue=0x408798;
+  cream=0xffedbd,wood=0x6a3521,umber=0x40252a,ink=0x232938,bronze=0x2e5551,
+  red=0xd13c25, orange=0xff772d,gold=0xf3a92a,leaf=0xf8ce53,tile=0x265d5c;
   const inside=(x,u)=>x>=-52&&x<=157&&u>=53&&u<=157;
   const B=(x,y,u,c,j=.04)=>inside(x,u)&&set(x,y,-u,c,j),
         E=(x,y,u,c,j=.04)=>inside(x,u)&&setE(x,y,-u,c,j),
@@ -6461,11 +6454,11 @@ function tickWestLife(dt){if(westMillRotor)westMillRotor.rotation.z-=dt*.39;}
 const SakuramoriEast=(()=>{
   const tau=Math.PI*2,E=[-1,1],sat=x=>Math.max(0,Math.min(1,x)),sin=Math.sin,cos=Math.cos,
     red=0xce362b,verm=0xe75429,ivory=0xffedc8,white=0xfff9e8,teal=0x138986,ink=0x222739,
-    iron=0x44576b,pink=0xf35796,gold=0xfec64f,amber=0xffad52,plum=0x834e8e,lime=0x9fca65,
-    sky=0x65ccdf,aqua=0x54eed7,wood=0x91542d,navy=0x263554,fir=0x245340,roof=0x284850,
-    stones=[0x96938d,0xaba594,0xc0b39b,0x999896,0xa5a59b],pave=[0xcbbc9e,0xbdb498,0xc8bdac],
+    iron=0x44576b,pink=0xf35796,gold=0xfec64f,amber=0xffad52,
+    sky=0x65ccdf,aqua=0x54eed7,wood=0x91542d,navy=0x263554,roof=0x284850,
+    pave=[0xcbbc9e,0xbdb498,0xc8bdac],
     sakura=[0xb04265,0xe17392,0xf5adc2,0xffd0d0],cedar=[0x17403d,0x275b46,0x38835b,0x6fab63],
-    maple=[0x913544,0xcf4122,0xe76b21,0xf8a526],autumn=[0xb47522,0xd8971f,0xf7ba39,0xfed959],
+    maple=[0x913544,0xcf4122,0xe76b21,0xf8a526],
     rainbow=[0xf3486e,0xff7133,0xffbb34,0x8cc452,0x05ae99,0x3990da,0x7351b6,0xe34cb6];
   const noise=(x,z)=>{let h=Math.imul((x+971)|0,146332889)^Math.imul((z+71)|0,386929447);h=Math.imul(h^(h>>>14),0x85ebca6b);return ((h^(h>>>15))>>>0)/4294967296;};
   const ht=new Int16Array(105*420),kind=new Uint8Array(ht.length),idx=(x,z)=>(x-158)*420+z+157;
@@ -6872,7 +6865,7 @@ const SakuramoriEast=(()=>{
     return [185+22.5*c,14.4+3.5*sin(2*t)+2.43*cos(3*t),237+15.08*s];
   }
   function fair(){
-    const {x,y,z,r}=wheel;
+    const {x,y,z}=wheel;
     for(const s of E){
       for(const n of E){
         rod(x,y,z+s*3.51,x+13*n,6.5,z+s*5.3,1.2,ivory);
@@ -7365,7 +7358,7 @@ function buildJourney(seed){
  const save=rand;
  try{
  rand=mulberry32((seed^0x128c749a)>>>0);
- const r=rand,pick=a=>a[Math.floor(r()*a.length)],{abs,sin,cos,round,floor,ceil,max,min,hypot,PI}=Math,
+ const r=rand,pick=a=>a[Math.floor(r()*a.length)],{abs,sin,cos,round,floor,max,min,hypot,PI}=Math,
   rnd=(a,b)=>a+floor((1+b-a)*r()),clamp=t=>min(1,max(0,t)),s=t=>(t=clamp(t),t*t*(3-2*t)),
   mix=(a,b,t)=>a+(b-a)*clamp(t),hill=(x,u,a,b,w,d,h)=>h*s(1-hypot((x-a)/w,(u-b)/d)),
   valid=(x,u)=>x>=103&&x<=314&&u>=158&&u<=336,ix=(x,u)=>(x-103)*179+u-158,
@@ -7380,7 +7373,7 @@ function buildJourney(seed){
   plum=[0xdc6156,0x9a2934,0xc03537,0xe7502d],field=[0xaabd4f,0x9eb643,0xaac55a,0x87a13e],
   sandstone=[0xd0b797,0xb5a38f,0xc4b098,0xdbcbb1],blue=[0x384659,0x344d54,0x344559,0x353a47],
   teal=[0x368b89,0x2e736d,0x3a7f80,0x2a6866],
-  lamp=[0xffdb98,0xffbd67,0xffa852,0xffbe6b],waterCol=[0x1a918e,0x249997,0x329c99,0x26918c],
+  waterCol=[0x1a918e,0x249997,0x329c99,0x26918c],
   iron=0x392e38,brick=0x90432e,red=0xc82720,carmine=0x912421,ruby=0xe33e28,brown=0x6b3926,gold=0xe5a336,ivory=0xffe7bf;
  const H=new Int16Array(212*179),F=new Uint8Array(H.length),used=new Uint8Array(H.length),
   h0=(x,u)=>valid(x,u)?H[ix(x,u)]:6,
@@ -7389,7 +7382,7 @@ function buildJourney(seed){
       [269,187,6,4,1],[289,181,5,5,2],[303,190,5,4,3],
       [124,312,5,5,0],[143,315,6,4,2],[177,305,6,5,1],[190,316,5,4,3],[207,309,5,4,0],
       [267,309,6,4,2],[291,320,6,4,1],[302,302,6,4,0]];
- const lane=u=>196+round(5*sin(u*.12)+1.7*cos(u*.19)), dyke=x=>295+round(3.1*sin((x-115)*.09));
+ const dyke=x=>295+round(3.1*sin((x-115)*.09));
  // The old river has cut its channel across the grain of two mountain ranges.
  for(let x=103;x<=314;x++)for(let u=158;u<=336;u++){
     const k=ix(x,u),t=fbm(x*.088+141,u*.092+13),q=fbm(x*.137-55,u*.17+51),d=min(u-158,336-u);
@@ -7505,7 +7498,7 @@ function buildJourney(seed){
  for(let k=0;k<piers.length-1;k++){
     const a=piers[k],b=piers[k+1],len=b-a,long=len>25;
     for(let u=a;u<b;u++){
-      const t=(u-a)/len,sn=sin(t*PI),rise=1-(2*t-1)*(2*t-1);
+      const t=(u-a)/len,rise=1-(2*t-1)*(2*t-1);
       const arch=long?4+round(9*rise):9+round(4*rise);
       for(const x of [221,231]){
          P(x,15,u,long?ruby:0x786862);P(x,14,u,long?carmine:0x564d4b);
@@ -7707,9 +7700,9 @@ function buildJourney(seed){
    Dotonbori Canal and the old/new skyline across Odaiba Marine Park. */
 function buildAoi(seed){
   const original=rand;rand=mulberry32(seed^0x28345efa);
-  const pi=Math.PI,abs=Math.abs,min=Math.min,max=Math.max,SIDES=[-1,1];
+  const pi=Math.PI,abs=Math.abs,max=Math.max,SIDES=[-1,1];
   const clay=0xbd573e,ivory=0xffebc6,brick=0xb23e28,red=0xf04229,deep=0x172c47,ink=0x263748,
-    steel=0x4a6982,glass=0x3583a3,frost=0x9dcadb,bronze=0x407979,gold=0xf9b335,black=0x25232f,
+    steel=0x4a6982,glass=0x3583a3,bronze=0x407979,gold=0xf9b335,black=0x25232f,
     orange=0xff8c46,yellow=0xf8be40,coral=0xff6866,aqua=0x56def4,cream=0xffdb9c;
   const neon=[0xfe6750,0xf789b5,0x4fe8df,0xffb44f,0x69bef2,0xd691ff];
   const bounds=(x,u)=>x>=103&&x<=314&&u>=337&&u<=558;
@@ -8017,7 +8010,7 @@ function buildAoi(seed){
   for(const t of [[137,14,-396],[187,18,-444],[212,22,-482]])lamps.push(t);
   rand=original;
 }
-let aoiBoats,aoiJets,aoiWake;
+let aoiBoats;
 function buildAoiLife(){
   const ship=new THREE.Group();ship.name='Aoi · waterbus';
   const cabin=[],windows=[];
@@ -8224,7 +8217,7 @@ function travelFrame(seconds){
   if(journey.mode==='fly'){flyFrame(dt,pressed);return;}
   if(through){eyeFrame(dt);return;}
   if(seat&&seat.s===journey.subject){rideFrame();return;}
-  const {yaw,pitch,mode,subject}=journey;
+  const {yaw,pitch,subject}=journey;
   const sx=Math.sin(yaw),cz=Math.cos(yaw),cp=Math.cos(pitch);
   lookVector.set(sx*cp,Math.sin(pitch),cz*cp);
   if(subject){
@@ -9263,8 +9256,7 @@ const wild=(()=>{
     return {h,water:water&&!road,col,road,lane,snow};
   }
   const oak=0x75452d,wood=0x9c5b36,beam=0x47282a,ink=0x223143,red=0xcb3c28,
-        gold=0xffbb51,paper=0xffe0a0,plaster=0xf1d8ac,leaf=0x35644a;
-  const tileRoof=[0x274559,0x344154,0x275558,0x3d3a4b,0x6c3832,0x365058];
+        gold=0xffbb51,paper=0xffe0a0,plaster=0xf1d8ac;
   const tint=new THREE.Color(),matrix=new THREE.Matrix4();
   function batch(c,list,mat,label,shadow){
     if(!list.length)return;
@@ -9694,7 +9686,7 @@ const wild=(()=>{
       }
     }
     function facade(x,z,w,h,q,i,col){
-      const accent=accents[t],face=z+q*5.8,top=7+h,style=mix(c.i,c.j,906+i);
+      const accent=accents[t],face=z+q*5.8,top=7+h;
       // Tall shutters and timber panels carry the trades around the side walls.
       const kind=shape(c,i);
       for(const s of [-1,1]){
@@ -10021,7 +10013,6 @@ const wild=(()=>{
     }
     function village(){
       turn=c.turned;
-      const ice=t===3;
       for(let i=0;i<8;i++)house(...lot(c,i),i);
       // Only the trellis edges carry flowers. The central walking lane stays open.
       if(c.gateway&&mid&&(t===5||t===1)){
@@ -13943,7 +13934,7 @@ const EastLandmarks = (() => {
     return {s,g,d,p,floor,row,herb,tree};
   }
   function library(c) {
-    const {s,g,d,p,floor,row,herb,tree}=local(c),t=paint;
+    const {s,g,d,p,floor,row,tree}=local(c),t=paint;
     floor(-12,12,-13,-8,0);
     floor(-9,9,-7,8,1,t.stone);
     floor(-3,3,-8,-8,1,t.stone);
@@ -13976,7 +13967,7 @@ const EastLandmarks = (() => {
     for(const x of [-1.5,1.5])d(x,2.07,-2,1.62,.33,3.55,t.timber);
   }
   function terraces(c) {
-    const {s,g,d,p,floor,row,herb,tree}=local(c),t=paint;
+    const {s,g,d,p,floor,herb,tree}=local(c),t=paint;
     floor(-12,12,-13,-9,0);
     for(const x of [-10,10])tree(x,0,-10);
     for(let band=0;band<3;band++){
